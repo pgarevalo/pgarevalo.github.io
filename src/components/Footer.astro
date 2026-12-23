@@ -1,0 +1,16 @@
+---
+import { SITE } from "../consts";
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-zinc-200/80 dark:border-zinc-800/80 mt-16">
+  <div class="max-w-4xl mx-auto px-5 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-zinc-500 dark:text-zinc-400">
+    <p>&copy; {year} {SITE.author}</p>
+    <div class="flex items-center gap-5">
+      <a href={SITE.social.github} target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">GitHub</a>
+      <a href={SITE.social.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">LinkedIn</a>
+      <a href={SITE.social.twitter} target="_blank" rel="noopener noreferrer" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">X</a>
+      <a href="/rss.xml" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">RSS</a>
+    </div>
+  </div>
+</footer>

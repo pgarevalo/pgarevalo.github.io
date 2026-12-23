@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { getPublishedPosts, getTagCounts } from "../../utils/posts";
+
+const posts = await getPublishedPosts();
+const tags = getTagCounts(posts);
+---
+
+<BaseLayout title="Tags" description="Browse all posts by tag.">
+  <h1 class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 mb-3">
+    Tags
+  </h1>
+  <p class="text-zinc-600 dark:text-zinc-400 mb-8">
+    Browse articles across {tags.length} topics.
+  </p>
+
+  <div class="flex flex-wrap gap-2.5">
+    {
+      tags.map(([tag, count]) => (
+        <a
+          href={`/tags/${tag}/`}
+          class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-zinc-900/40 hover:border-sky-500/50 hover:text-sky-600 dark:hover:text-sky-400 transition-colors text-sm font-medium"
+        >
+          <span>#{tag}</span>
+          <span class="text-xs px-1.5 py-0.5 rounded-md bg-zinc-200/70 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400">
+            {count}
+          </span>
+        </a>
+      ))
+    }
+  </div>
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE } from "../consts";
+---
+
+<BaseLayout title="About" description={`About ${SITE.author}.`}>
+  <div class="flex flex-col sm:flex-row items-start gap-6 mb-10">
+    <img
+      src={SITE.avatar}
+      alt={SITE.author}
+      class="w-24 h-24 rounded-2xl object-cover ring-1 ring-zinc-200 dark:ring-zinc-800 shadow-sm shrink-0"
+    />
+    <div>
+      <h1 class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+        About
+      </h1>
+      <p class="mt-2 text-zinc-500 dark:text-zinc-400">{SITE.headline}</p>
+    </div>
+  </div>
+
+  <div class="prose prose-zinc dark:prose-invert max-w-none prose-a:text-sky-600 dark:prose-a:text-sky-400">
+    <p>
+      A public repository of notes and guides covering cloud infrastructure, storage, and data protection—mostly the tech I work with, learn about, and enjoy. Shared in the hope that it's useful to someone else.
+    </p>
+    <p>
+      You can reach me on{" "}
+      <a href={SITE.social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>,{" "}
+      <a href={SITE.social.github} target="_blank" rel="noopener noreferrer">GitHub</a>, or{" "}
+      <a href={SITE.social.twitter} target="_blank" rel="noopener noreferrer">X / Twitter</a>.
+    </p>
+  </div>
+</BaseLayout>

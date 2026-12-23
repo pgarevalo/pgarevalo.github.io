@@ -1,0 +1,101 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { formatDate, getPublishedPosts, getReadingTime, groupPostsByYear } from "../../utils/posts";
+
+const posts = await getPublishedPosts();
+const grouped = groupPostsByYear(posts);
+---
+
+<BaseLayout title="Posts" description="All technical articles, tutorials, and guides.">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+    <div>
+      <h1 class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+        Posts
+      </h1>
+      <p class="mt-2 text-zinc-600 dark:text-zinc-400">
+        {posts.length} articles on storage, cloud, containers, automation, and Linux.
+      </p>
+    </div>
+    <div class="w-full sm:w-72">
+      <input
+        id="post-search"
+        type="search"
+        placeholder="Filter posts by title or tag..."
+        class="w-full px-3.5 py-2 text-sm rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-zinc-100 placeholder-zinc-400 focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-500"
+      />
+    </div>
+  </div>
+
+  <div id="posts-container" class="space-y-12">
+    {
+      grouped.map(([year, yearPosts]) => (
+        <section class="year-group" data-year={year}>
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-4 pb-2 border-b border-zinc-200/80 dark:border-zinc-800/80">
+            {year}
+          </h2>
+          <div class="divide-y divide-zinc-200/60 dark:divide-zinc-800/60">
+            {yearPosts.map((post) => {
+              const searchHaystack = `${post.data.title} ${post.data.description} ${post.data.tags.join(" ")} ${post.data.categories.join(" ")}`.toLowerCase();
+              return (
+                <article
+                  class="post-row py-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-6 group"
+                  data-search={searchHaystack}
+                >
+                  <div class="min-w-0">
+                    <a
+                      href={`/posts/${post.id}/`}
+                      class="font-medium text-zinc-900 dark:text-zinc-100 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors"
+                    >
+                      {post.data.title}
+                    </a>
+                    {post.data.tags.length > 0 && (
+                      <div class="mt-1.5 flex flex-wrap gap-1.5">
+                        {post.data.tags.slice(0, 4).map((tag) => (
+                          <span class="text-xs text-zinc-500 dark:text-zinc-400">#{tag}</span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                  <div class="flex items-center gap-2 text-xs text-zinc-500 dark:text-zinc-400 shrink-0 font-mono">
+                    <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
+                    <span>&middot;</span>
+                    <span>{getReadingTime(post.body ?? "")}</span>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <p id="no-results" class="hidden text-center py-12 text-zinc-500 dark:text-zinc-400">
+    No posts match your search.
+  </p>
+
+  <script is:inline>
+    const input = document.getElementById("post-search");
+    const rows = document.querySelectorAll(".post-row");
+    const groups = document.querySelectorAll(".year-group");
+    const noResults = document.getElementById("no-results");
+
+    input?.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      rows.forEach((row) => {
+        const match = !q || (row.dataset.search || "").includes(q);
+        row.classList.toggle("hidden", !match);
+        if (match) visibleCount++;
+      });
+
+      groups.forEach((group) => {
+        const hasVisible = group.querySelector(".post-row:not(.hidden)") !== null;
+        group.classList.toggle("hidden", !hasVisible);
+      });
+
+      noResults?.classList.toggle("hidden", visibleCount > 0);
+    });
+  </script>
+</BaseLayout>

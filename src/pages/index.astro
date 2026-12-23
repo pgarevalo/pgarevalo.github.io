@@ -1,0 +1,80 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PostCard from "../components/PostCard.astro";
+import { SITE } from "../consts";
+import { getPublishedPosts } from "../utils/posts";
+
+const posts = await getPublishedPosts();
+const recentPosts = posts.slice(0, 6);
+---
+
+<BaseLayout>
+  <section class="flex flex-col sm:flex-row items-start sm:items-center gap-6 pb-12 border-b border-zinc-200/80 dark:border-zinc-800/80">
+    <img
+      src={SITE.avatar}
+      alt={SITE.author}
+      class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover ring-1 ring-zinc-200 dark:ring-zinc-800 shadow-sm shrink-0"
+    />
+    <div class="space-y-2.5">
+      <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-medium bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
+        {SITE.headline}
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+        {SITE.author}
+      </h1>
+      <p class="text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
+        {SITE.bio}
+      </p>
+      <div class="flex flex-wrap items-center gap-4 pt-1 text-sm font-medium">
+        <a
+          href={SITE.social.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-zinc-700 dark:text-zinc-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+        >
+          GitHub &rarr;
+        </a>
+        <a
+          href={SITE.social.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-zinc-700 dark:text-zinc-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+        >
+          LinkedIn &rarr;
+        </a>
+        <a
+          href={SITE.social.twitter}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-zinc-700 dark:text-zinc-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+        >
+          X / Twitter &rarr;
+        </a>
+        <a
+          href="/notes/"
+          class="text-zinc-700 dark:text-zinc-300 hover:text-sky-600 dark:hover:text-sky-400 transition-colors"
+        >
+          Tools &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pt-12">
+    <div class="flex items-center justify-between mb-6">
+      <h2 class="text-xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+        Recent Posts
+      </h2>
+      <a
+        href="/posts/"
+        class="text-sm font-medium text-sky-600 dark:text-sky-400 hover:underline"
+      >
+        View all {posts.length} posts &rarr;
+      </a>
+    </div>
+
+    <div class="grid gap-4">
+      {recentPosts.map((post) => <PostCard post={post} />)}
+    </div>
+  </section>
+</BaseLayout>

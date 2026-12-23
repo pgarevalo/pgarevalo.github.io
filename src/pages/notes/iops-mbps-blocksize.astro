@@ -1,0 +1,110 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="IOPS, MBps & Block Size Calculator"
+  description="Interactive calculator to convert between IOPS, throughput (MBps), and I/O block size (KB)."
+>
+  <a
+    href="/notes/"
+    class="inline-flex items-center gap-1.5 text-sm text-zinc-500 dark:text-zinc-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors mb-5"
+  >
+    &larr; Back to Tools
+  </a>
+
+  <h1 class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 mb-3">
+    IOPS, MBps &amp; Block Size Calculator
+  </h1>
+  <p class="text-zinc-600 dark:text-zinc-400 mb-8">
+    Calculate any of the three storage performance metrics—<strong>IOPS</strong>,{" "}
+    <strong>Throughput (MBps)</strong>, or <strong>Block Size (KB per IO)</strong>—from the other two.
+  </p>
+
+  <div class="grid gap-6">
+    <section class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/30 p-6">
+      <h2 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-1">IOPS Calculator</h2>
+      <p class="text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-4">IOPS = (MBps / KB per IO) &times; 1024</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <label class="block">
+          <span class="text-xs font-medium text-zinc-600 dark:text-zinc-400">MBps</span>
+          <input type="number" step="any" id="MBps_forIOPS" placeholder="e.g. 500" class="mt-1 w-full px-3 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-medium text-zinc-600 dark:text-zinc-400">KB per IO</span>
+          <input type="number" step="any" id="KBperIO_forIOPS" placeholder="e.g. 8" class="mt-1 w-full px-3 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-semibold text-sky-600 dark:text-sky-400">= IOPS</span>
+          <input type="text" id="totalIOPS" readonly class="mt-1 w-full px-3 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 font-mono text-sm font-semibold" />
+        </label>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/30 p-6">
+      <h2 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-1">MBps Calculator</h2>
+      <p class="text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-4">MBps = (IOPS &times; KB per IO) / 1024</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <label class="block">
+          <span class="text-xs font-medium text-zinc-600 dark:text-zinc-400">IOPS</span>
+          <input type="number" step="any" id="IOPS_forMBps" placeholder="e.g. 64000" class="mt-1 w-full px-3 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-medium text-zinc-600 dark:text-zinc-400">KB per IO</span>
+          <input type="number" step="any" id="KBperIO_forMBps" placeholder="e.g. 8" class="mt-1 w-full px-3 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-semibold text-sky-600 dark:text-sky-400">= MBps</span>
+          <input type="text" id="totalMBps" readonly class="mt-1 w-full px-3 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 font-mono text-sm font-semibold" />
+        </label>
+      </div>
+    </section>
+
+    <section class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/30 p-6">
+      <h2 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-1">Block Size Calculator</h2>
+      <p class="text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-4">KB per IO = (MBps &times; 1024) / IOPS</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <label class="block">
+          <span class="text-xs font-medium text-zinc-600 dark:text-zinc-400">IOPS</span>
+          <input type="number" step="any" id="IOPS_KBperIO" placeholder="e.g. 64000" class="mt-1 w-full px-3 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-medium text-zinc-600 dark:text-zinc-400">MBps</span>
+          <input type="number" step="any" id="MBps_KBperIO" placeholder="e.g. 500" class="mt-1 w-full px-3 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40" />
+        </label>
+        <label class="block">
+          <span class="text-xs font-semibold text-sky-600 dark:text-sky-400">= KB per IO</span>
+          <input type="text" id="totalKBperIO" readonly class="mt-1 w-full px-3 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 font-mono text-sm font-semibold" />
+        </label>
+      </div>
+    </section>
+  </div>
+
+  <script is:inline>
+    function calcIOPS() {
+      const mbps = Number(document.getElementById("MBps_forIOPS").value);
+      const kb = Number(document.getElementById("KBperIO_forIOPS").value);
+      document.getElementById("totalIOPS").value = kb > 0 ? ((mbps / kb) * 1024).toFixed(2) : "";
+    }
+    function calcMBps() {
+      const iops = Number(document.getElementById("IOPS_forMBps").value);
+      const kb = Number(document.getElementById("KBperIO_forMBps").value);
+      document.getElementById("totalMBps").value = iops > 0 && kb > 0 ? ((iops * kb) / 1024).toFixed(2) : "";
+    }
+    function calcBlockSize() {
+      const iops = Number(document.getElementById("IOPS_KBperIO").value);
+      const mbps = Number(document.getElementById("MBps_KBperIO").value);
+      document.getElementById("totalKBperIO").value = iops > 0 ? ((mbps * 1024) / iops).toFixed(2) : "";
+    }
+
+    ["MBps_forIOPS", "KBperIO_forIOPS"].forEach((id) =>
+      document.getElementById(id)?.addEventListener("input", calcIOPS)
+    );
+    ["IOPS_forMBps", "KBperIO_forMBps"].forEach((id) =>
+      document.getElementById(id)?.addEventListener("input", calcMBps)
+    );
+    ["IOPS_KBperIO", "MBps_KBperIO"].forEach((id) =>
+      document.getElementById(id)?.addEventListener("input", calcBlockSize)
+    );
+  </script>
+</BaseLayout>

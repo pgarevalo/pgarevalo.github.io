@@ -1,0 +1,46 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Storage Efficiency Space Reduction Percentage"
+  description="Convert a storage efficiency reduction ratio (X:1) into a space reduction percentage."
+>
+  <a
+    href="/notes/"
+    class="inline-flex items-center gap-1.5 text-sm text-zinc-500 dark:text-zinc-400 hover:text-sky-600 dark:hover:text-sky-400 transition-colors mb-5"
+  >
+    &larr; Back to Tools
+  </a>
+
+  <h1 class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 mb-3">
+    Storage Efficiency Space Reduction Percentage
+  </h1>
+  <p class="text-zinc-600 dark:text-zinc-400 mb-8">
+    Convert a storage efficiency ratio (<code>X:1</code>) into its equivalent space reduction percentage.
+    Examples: <strong>2:1</strong> = 50%, <strong>5:1</strong> = 80%.
+  </p>
+
+  <section class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/30 p-6 max-w-xl">
+    <h2 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100 mb-1">Efficiency Calculator</h2>
+    <p class="text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-4">Reduction % = ((X - 1) / X) &times; 100</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <label class="block">
+        <span class="text-xs font-medium text-zinc-600 dark:text-zinc-400">Space reduction ratio (X:1)</span>
+        <input type="number" step="any" id="reductionRatio" placeholder="e.g. 5" class="mt-1 w-full px-3 py-2 rounded-xl border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-950 text-sm focus:outline-none focus:ring-2 focus:ring-sky-500/40" />
+      </label>
+      <label class="block">
+        <span class="text-xs font-semibold text-sky-600 dark:text-sky-400">= Space reduction (%)</span>
+        <input type="text" id="reductionPercent" readonly class="mt-1 w-full px-3 py-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900 font-mono text-sm font-semibold" />
+      </label>
+    </div>
+  </section>
+
+  <script is:inline>
+    document.getElementById("reductionRatio")?.addEventListener("input", function () {
+      const ratio = Number(this.value);
+      document.getElementById("reductionPercent").value =
+        ratio > 0 ? (((ratio - 1) / ratio) * 100).toFixed(2) + "%" : "";
+    });
+  </script>
+</BaseLayout>
