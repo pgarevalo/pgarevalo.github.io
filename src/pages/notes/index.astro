@@ -8,6 +8,7 @@ const tools = [
       "Convert between IOPS, throughput (MBps), and I/O block size (KB per IO).",
     href: "/notes/iops-mbps-blocksize/",
     badge: "Calculator",
+    external: false,
   },
   {
     title: "Storage Efficiency Space Reduction Percentage",
@@ -15,6 +16,15 @@ const tools = [
       "Convert a storage efficiency reduction ratio (X:1) into its equivalent space reduction percentage.",
     href: "/notes/space-reduction-percentage/",
     badge: "Calculator",
+    external: false,
+  },
+  {
+    title: "notekip",
+    description:
+      "Minimalist, privacy-first full-tab Notepad Chrome extension with plain text, live GFM Markdown preview, and a split-pane Rich Text ↔ Markdown helper.",
+    href: "https://github.com/pgarevalo/notekip",
+    badge: "Chrome Extension",
+    external: true,
   },
 ];
 ---
@@ -29,11 +39,13 @@ const tools = [
       tools.map((tool) => (
         <a
           href={tool.href}
+          target={tool.external ? "_blank" : undefined}
+          rel={tool.external ? "noopener noreferrer" : undefined}
           class="group block rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/30 p-5 sm:p-6 hover:border-sky-500/40 hover:bg-zinc-50 dark:hover:bg-zinc-900/60 transition-all"
         >
           <div class="flex items-center justify-between gap-4 mb-2">
             <h2 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
-              {tool.title}
+              {tool.title}{tool.external && " ↗"}
             </h2>
             <span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 shrink-0">
               {tool.badge}
