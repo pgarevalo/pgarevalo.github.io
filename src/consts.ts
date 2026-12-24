@@ -2,7 +2,7 @@ export const SITE = {
   title: "pgarevalo's blog",
   description:
     "Personal technical blog on data storage, cloud, virtualization, automation, and software engineering.",
-  url: "https://pgarevalo.github.io",
+  url: "https://blog.pgarevalo.com",
   author: "Pablo Garcia Arevalo",
   handle: "pgarevalo",
   bio: "Technical notes, guides, and tools on Cloud Infrastructure, Storage and Data Protection",

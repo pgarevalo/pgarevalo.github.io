@@ -3,7 +3,7 @@ import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  site: "https://pgarevalo.github.io",
+  site: "https://blog.pgarevalo.com",
   image: {
     service: passthroughImageService(),
   },
