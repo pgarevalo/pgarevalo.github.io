@@ -12,6 +12,7 @@ interface Props {
 const { title, description = SITE.description } = Astro.props;
 const pageTitle = title ? `${title} — ${SITE.title}` : SITE.title;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const gaId = import.meta.env.PROD ? SITE.googleAnalyticsId : "";
 ---
 
 <!doctype html>
@@ -42,6 +43,24 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         document.documentElement.classList.toggle("dark", theme === "dark");
       })();
     </script>
+    {
+      gaId && (
+        <>
+          <script
+            is:inline
+            async
+            src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
+          />
+          <script
+            is:inline
+            set:html={`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', ${JSON.stringify(gaId)});`}
+          />
+        </>
+      )
+    }
   </head>
   <body class="min-h-screen flex flex-col">
     <Header />

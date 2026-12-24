@@ -7,6 +7,7 @@ export const SITE = {
   handle: "pgarevalo",
   bio: "Technical notes, guides, and tools on Cloud Infrastructure, Storage and Data Protection",
   email: "pablo.garcia.arevalo@gmail.com",
+  googleAnalyticsId: "G-18661PHJ5V",
   social: {
     github: "https://github.com/pgarevalo",
     linkedin: "https://www.linkedin.com/in/pgarevalo/",
