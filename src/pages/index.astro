@@ -9,18 +9,10 @@ const recentPosts = posts.slice(0, 6);
 ---
 
 <BaseLayout>
-  <section class="flex flex-col sm:flex-row items-start sm:items-center gap-6 pb-12 border-b border-zinc-200/80 dark:border-zinc-800/80">
-    <img
-      src={SITE.avatar}
-      alt={SITE.author}
-      class="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover ring-1 ring-zinc-200 dark:ring-zinc-800 shadow-sm shrink-0"
-    />
+  <section class="pb-12 border-b border-zinc-200/80 dark:border-zinc-800/80">
     <div class="space-y-2.5">
-      <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-medium bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20">
-        {SITE.headline}
-      </div>
       <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
-        {SITE.author}
+        {SITE.title}
       </h1>
       <p class="text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
         {SITE.bio}
