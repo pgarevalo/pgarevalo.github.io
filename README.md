@@ -1,6 +1,6 @@
-# Pablo Garcia Arevalo — Personal Blog
+# pgarevalo's blog
 
-Personal technical blog built with [Astro](https://astro.build/) and [Tailwind CSS](https://tailwindcss.com/), deployed to [pgarevalo.github.io](https://pgarevalo.github.io/) via GitHub Actions.
+Personal technical blog built with [Astro](https://astro.build/) and [Tailwind CSS](https://tailwindcss.com/), deployed to [blog.pgarevalo.com](https://blog.pgarevalo.com/) via GitHub Actions.
 
 ## Local Development
 
