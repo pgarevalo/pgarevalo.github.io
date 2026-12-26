@@ -4,6 +4,11 @@ import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
   site: "https://blog.pgarevalo.com",
+  redirects: {
+    "/notes": "/tools/",
+    "/notes/iops-mbps-blocksize": "/tools/iops-mbps-blocksize/",
+    "/notes/space-reduction-percentage": "/tools/space-reduction-percentage/",
+  },
   image: {
     service: passthroughImageService(),
   },
