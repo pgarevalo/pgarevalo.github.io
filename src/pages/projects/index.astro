@@ -1,0 +1,56 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const projects = [
+  {
+    title: "pgarevalo-games",
+    description:
+      "Collection of free bilingual (ES/EN) browser games—including Math Jump, RoscoKids, Orbitty, and Volovo—playable on desktop, mobile, and tablet.",
+    href: "https://games.pgarevalo.com/",
+    badge: "Web Games",
+  },
+  {
+    title: "notekip",
+    description:
+      "Minimalist, privacy-first full-tab Notepad Chrome extension with plain text, live GFM Markdown preview, and a split-pane Rich Text ↔ Markdown helper.",
+    href: "https://github.com/pgarevalo/notekip",
+    badge: "Chrome Extension",
+  },
+  {
+    title: "Plagium Alert",
+    description:
+      "Automated text copy and plagiarism analysis tool built in Java as a Final Degree Project (archived v1.0).",
+    href: "https://github.com/pgarevalo/Plagium-Alert",
+    badge: "Java",
+  },
+];
+---
+
+<BaseLayout title="Projects" description="Side projects, browser games, and open-source software.">
+  <h1 class="text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 mb-8">
+    Projects
+  </h1>
+
+  <div class="grid gap-4">
+    {
+      projects.map((project) => (
+        <a
+          href={project.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group block rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-900/30 p-5 sm:p-6 hover:border-sky-500/40 hover:bg-zinc-50 dark:hover:bg-zinc-900/60 transition-all"
+        >
+          <div class="flex items-center justify-between gap-4 mb-2">
+            <h2 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors">
+              {project.title} ↗
+            </h2>
+            <span class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 shrink-0">
+              {project.badge}
+            </span>
+          </div>
+          <p class="text-sm text-zinc-600 dark:text-zinc-400">{project.description}</p>
+        </a>
+      ))
+    }
+  </div>
+</BaseLayout>
